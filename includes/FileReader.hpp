@@ -6,7 +6,7 @@
 /*   By: gmanique <gmanique@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/15 01:09:47 by gmanique          #+#    #+#             */
-/*   Updated: 2026/09/16 02:02:54 by gmanique         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:17:27 by gmanique         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@
 #include <string>
 
 class FileReader {
-public:
-  std::optional<std::string> read_file(const std::filesystem::path &path);
+  public:
+	std::optional<std::string> read_file(const std::filesystem::path &path);
 };
 
 #endif

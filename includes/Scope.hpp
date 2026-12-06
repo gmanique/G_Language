@@ -6,7 +6,7 @@
 /*   By: gmanique <gmanique@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/20 05:25:37 by gmanique          #+#    #+#             */
-/*   Updated: 2026/09/20 06:37:23 by gmanique         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:17:56 by gmanique         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,24 +23,24 @@ struct VarDef;
 struct StructDef;
 
 class Scope {
-private:
-  std::vector<VarDef> vars;
-  std::vector<std::string> imports;
+  private:
+	std::vector<VarDef> vars;
+	std::vector<std::string> imports;
 
-public:
-  Scope();
-  Scope(Scope &father);
-  ~Scope();
-  const std::vector<VarDef> &getVars();
-  const std::vector<std::string> &getImports();
+  public:
+	Scope();
+	Scope(Scope &father);
+	~Scope();
+	const std::vector<VarDef> &getVars();
+	const std::vector<std::string> &getImports();
 
-  void addImport(std::string &imp);
+	void addImport(std::string &imp);
 
-  template <std::constructible_from<std::string> T1,
-            std::constructible_from<std::string> T2>
-  void addVarDef(T1 &&name, T2 &&type) {
-    vars.emplace_back(std::forward<T1>(name), std::forward<T2>(type));
-  }
+	template <std::constructible_from<std::string> T1,
+			  std::constructible_from<std::string> T2>
+	void addVarDef(T1 &&name, T2 &&type) {
+		vars.emplace_back(std::forward<T1>(name), std::forward<T2>(type));
+	}
 };
 
 #endif

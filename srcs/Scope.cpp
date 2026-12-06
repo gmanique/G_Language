@@ -6,7 +6,7 @@
 /*   By: gmanique <gmanique@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/20 05:26:15 by gmanique          #+#    #+#             */
-/*   Updated: 2026/09/20 06:37:32 by gmanique         ###   ########.fr       */
+/*   Updated: 2026/12/06 17:17:07 by gmanique         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 
 Scope::Scope() {}
 Scope::Scope(Scope &father) {
-  this->vars = father.getVars();
-  this->imports = father.getImports();
+	this->vars = father.getVars();
+	this->imports = father.getImports();
 }
 Scope::~Scope() {}
 
@@ -24,5 +24,5 @@ const std::vector<VarDef> &Scope::getVars() { return this->vars; }
 const std::vector<std::string> &Scope::getImports() { return this->imports; }
 
 void Scope::addImport(std::string &imp) {
-  this->imports.push_back(std::string(imp));
+	this->imports.push_back(std::string(imp));
 }
